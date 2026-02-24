@@ -170,6 +170,41 @@ result = lx.extract(text_or_documents=["doc1.txt", "doc2.txt", "doc3.txt"])
 
 ---
 
+## Pattern 8: Streaming & Real-Time Extraction
+
+**Use case:** Processing live data streams with low-latency extraction (transcripts, chat, IoT).
+
+```python
+# Configure buffering strategy for your use case
+config = StreamConfig(
+    flush_strategy=FlushStrategy.HYBRID,  # Combine newline + time + size
+    max_buffer_size=500,                  # Characters before forced flush
+    max_buffer_age_ms=2000,               # Max age before extraction
+    min_extract_length=50                 # Min chars for extraction attempt
+)
+
+# Process streaming source
+extractor = StreamingExtractor(prompt, examples, config)
+results = await extractor.process_stream(stream_iterator)
+```
+
+**Buffering strategies:**
+
+| Strategy | Best For | Trigger |
+|----------|----------|---------|
+| `NEWLINE` | Chat, logs | Newline character |
+| `TIME_INTERVAL` | Dashboards | Time since last flush |
+| `BUFFER_SIZE` | Fixed packets | Character limit |
+| `SEMANTIC_BOUNDARY` | Transcription | Sentence endings |
+| `HYBRID` | General purpose | Multiple conditions |
+
+**Latency tuning:**
+- Smaller buffers = lower latency, less context
+- Larger buffers = higher latency, better accuracy
+- Use `extraction_cooldown_ms` to prevent API throttling
+
+---
+
 ## Architecture Patterns
 
 ### Pipeline Integration
@@ -242,6 +277,7 @@ Each extraction returns:
 | Cost-sensitive batch jobs | gemini-2.5-flash + batch API |
 | Privacy/offline | Ollama (gemma2:2b, llama3) |
 | Enterprise with existing infrastructure | Vertex AI |
+| Real-time streaming | gemini-2.5-flash (low latency) |
 
 ---
 
