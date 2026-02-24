@@ -1,0 +1,193 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">age</span> <span class="lx-label" style="background-color:#C8E6C9;">condition</span> <span class="lx-label" style="background-color:#FEF0C3;">date</span> <span class="lx-label" style="background-color:#F9DEDC;">dosage</span> <span class="lx-label" style="background-color:#FFDDBE;">frequency</span> <span class="lx-label" style="background-color:#EADDFF;">medication</span> <span class="lx-label" style="background-color:#C4E9E4;">patient_name</span> <span class="lx-label" style="background-color:#FCE4EC;">physician</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        Patient John <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#C4E9E4;">Doe, 45 </span>ye<span class="lx-highlight" data-idx="1" style="background-color:#D2E3FC;">ars old, was</span> admitted on March 15<span class="lx-highlight" data-idx="2" style="background-color:#FEF0C3;">, 2024.
+    He</span> was prescribed Metform<span class="lx-highlight" data-idx="3" style="background-color:#EADDFF;">in 500mg </span>t<span class="lx-highlight" data-idx="4" style="background-color:#F9DEDC;">wice </span>d<span class="lx-highlight" data-idx="5" style="background-color:#FFDDBE;">aily for di</span>abetes<span class="lx-highlight" data-idx="6" style="background-color:#C8E6C9;"> managem</span>ent.
+    Additional<span class="lx-highlight" data-idx="7" style="background-color:#EADDFF;">ly, Lisino</span>p<span class="lx-highlight" data-idx="8" style="background-color:#F9DEDC;">ril </span>10mg was prescr<span class="lx-highlight" data-idx="9" style="background-color:#FFDDBE;">ibed once </span>daily <span class="lx-highlight" data-idx="10" style="background-color:#C8E6C9;">for hyperten</span>sion.
+    The patient <span class="lx-highlight" data-idx="11" style="background-color:#C8E6C9;">has a </span>history of asthm<span class="lx-highlight" data-idx="12" style="background-color:#EADDFF;">a and tak</span>es Albuterol as needed.
+<span class="lx-highlight" data-idx="13" style="background-color:#FCE4EC;">    Dr. Sarah S</span>mith is the attending physician.
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="13" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/14</span> |
+          Pos <span id="posInfo">[13-21]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "patient_name", "text": "John Doe", "color": "#C4E9E4", "startPos": 13, "endPos": 21, "beforeText": "Patient John ", "extractionText": "Doe, 45 ", "afterText": "years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10m", "attributesHtml": "<div><strong>class:</strong> patient_name</div><div><strong>attributes:</strong> {}</div>"}, {"index": 1, "class": "age", "text": "45 years old", "color": "#D2E3FC", "startPos": 23, "endPos": 35, "beforeText": "Patient John Doe, 45 ye", "extractionText": "ars old, was", "afterText": " admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescrib", "attributesHtml": "<div><strong>class:</strong> age</div><div><strong>attributes:</strong> {}</div>"}, {"index": 2, "class": "date", "text": "March 15, 2024", "color": "#FEF0C3", "startPos": 56, "endPos": 70, "beforeText": "Patient John Doe, 45 years old, was admitted on March 15", "extractionText": ", 2024.\n    He", "afterText": " was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n   ", "attributesHtml": "<div><strong>class:</strong> date</div><div><strong>attributes:</strong> {}</div>"}, {"index": 3, "class": "medication", "text": "Metformin", "color": "#EADDFF", "startPos": 93, "endPos": 102, "beforeText": "Patient John Doe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metform", "extractionText": "in 500mg ", "afterText": "twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of as", "attributesHtml": "<div><strong>class:</strong> medication</div><div><strong>attributes:</strong> {}</div>"}, {"index": 4, "class": "dosage", "text": "500mg", "color": "#F9DEDC", "startPos": 103, "endPos": 108, "beforeText": "Patient John Doe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg t", "extractionText": "wice ", "afterText": "daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma a", "attributesHtml": "<div><strong>class:</strong> dosage</div><div><strong>attributes:</strong> {}</div>"}, {"index": 5, "class": "frequency", "text": "twice daily", "color": "#FFDDBE", "startPos": 109, "endPos": 120, "beforeText": "Patient John Doe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice d", "extractionText": "aily for di", "afterText": "abetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma and takes Alb", "attributesHtml": "<div><strong>class:</strong> frequency</div><div><strong>attributes:</strong> {}</div>"}, {"index": 6, "class": "condition", "text": "diabetes", "color": "#C8E6C9", "startPos": 126, "endPos": 134, "beforeText": "Patient John Doe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes", "extractionText": " managem", "afterText": "ent.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma and takes Albuterol as need", "attributesHtml": "<div><strong>class:</strong> condition</div><div><strong>attributes:</strong> {}</div>"}, {"index": 7, "class": "medication", "text": "Lisinopril", "color": "#EADDFF", "startPos": 153, "endPos": 163, "beforeText": "ient John Doe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additional", "extractionText": "ly, Lisino", "afterText": "pril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma and takes Albuterol as needed.\n    Dr. Sarah Smith is th", "attributesHtml": "<div><strong>class:</strong> medication</div><div><strong>attributes:</strong> {}</div>"}, {"index": 8, "class": "dosage", "text": "10mg", "color": "#F9DEDC", "startPos": 164, "endPos": 168, "beforeText": "oe, 45 years old, was admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinop", "extractionText": "ril ", "afterText": "10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma and takes Albuterol as needed.\n    Dr. Sarah Smith is the att", "attributesHtml": "<div><strong>class:</strong> dosage</div><div><strong>attributes:</strong> {}</div>"}, {"index": 9, "class": "frequency", "text": "once daily", "color": "#FFDDBE", "startPos": 183, "endPos": 193, "beforeText": "as admitted on March 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescr", "extractionText": "ibed once ", "afterText": "daily for hypertension.\n    The patient has a history of asthma and takes Albuterol as needed.\n    Dr. Sarah Smith is the attending physician.", "attributesHtml": "<div><strong>class:</strong> frequency</div><div><strong>attributes:</strong> {}</div>"}, {"index": 10, "class": "condition", "text": "hypertension", "color": "#C8E6C9", "startPos": 199, "endPos": 211, "beforeText": "arch 15, 2024.\n    He was prescribed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily ", "extractionText": "for hyperten", "afterText": "sion.\n    The patient has a history of asthma and takes Albuterol as needed.\n    Dr. Sarah Smith is the attending physician.", "attributesHtml": "<div><strong>class:</strong> condition</div><div><strong>attributes:</strong> {}</div>"}, {"index": 11, "class": "condition", "text": "asthma", "color": "#C8E6C9", "startPos": 233, "endPos": 239, "beforeText": "ed Metformin 500mg twice daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient ", "extractionText": "has a ", "afterText": "history of asthma and takes Albuterol as needed.\n    Dr. Sarah Smith is the attending physician.", "attributesHtml": "<div><strong>class:</strong> condition</div><div><strong>attributes:</strong> {}</div>"}, {"index": 12, "class": "medication", "text": "Albuterol", "color": "#EADDFF", "startPos": 255, "endPos": 264, "beforeText": "ce daily for diabetes management.\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthm", "extractionText": "a and tak", "afterText": "es Albuterol as needed.\n    Dr. Sarah Smith is the attending physician.", "attributesHtml": "<div><strong>class:</strong> medication</div><div><strong>attributes:</strong> {}</div>"}, {"index": 13, "class": "physician", "text": "Dr. Sarah Smith", "color": "#FCE4EC", "startPos": 288, "endPos": 303, "beforeText": "\n    Additionally, Lisinopril 10mg was prescribed once daily for hypertension.\n    The patient has a history of asthma and takes Albuterol as needed.\n", "extractionText": "    Dr. Sarah S", "afterText": "mith is the attending physician.", "attributesHtml": "<div><strong>class:</strong> physician</div><div><strong>attributes:</strong> {}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>
