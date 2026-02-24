@@ -12,7 +12,7 @@ and real-time response is not required.
 import os
 import json
 import time
-from typing import List, Dict, Any, Optional, Any
+from typing import List, Dict, Any, Optional
 
 # Try to import langextract; if not available, use mock types for validation
 try:
@@ -141,6 +141,11 @@ def extract_batch(
         ... ]
         >>> results = extract_batch(documents)
     """
+    if not LANGEXTRACT_AVAILABLE:
+        raise RuntimeError(
+            "The 'langextract' package is required to run extract_batch(). "
+            "Please install it before calling this function."
+        )
     # Use defaults if not provided
     prompt_description = prompt_description or get_prompt_description()
     examples = examples or get_extraction_examples()
@@ -214,6 +219,12 @@ def save_results(
         format: Output format ('jsonl' or 'json')
     """
     if format == "jsonl":
+        if not LANGEXTRACT_AVAILABLE:
+            raise RuntimeError(
+                "Saving results in 'jsonl' format using langextract requires the "
+                "'langextract' package to be installed. Please install it or use "
+                "format='json' instead."
+            )
         lx.io.save_annotated_documents([results], output_name=output_path)
     else:
         with open(output_path, 'w', encoding='utf-8') as f:

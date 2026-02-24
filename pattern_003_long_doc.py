@@ -13,6 +13,8 @@ Key parameters:
 Reference: docs/DESIGN.md (Pattern 3)
 """
 
+import random
+
 import langextract as lx
 
 
@@ -79,7 +81,6 @@ def get_long_customer_feedback() -> str:
     time_to_issues = ["3 days", "1 week", "2 weeks", "1 month", "3 months"]
     service_ratings = ["exceptional", "helpful", "responsive", "slow", "unhelpful", "non-existent"]
     
-    import random
     random.seed(42)  # For reproducibility
     
     reviews = []
