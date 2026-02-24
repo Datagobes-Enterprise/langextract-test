@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 Pattern 002: Relationship Extraction with Attributes
 
