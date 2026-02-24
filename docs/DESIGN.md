@@ -205,6 +205,72 @@ results = await extractor.process_stream(stream_iterator)
 
 ---
 
+## Pattern 9: Error Handling & Retry Strategies
+
+**Use case:** Building resilient extraction pipelines that handle failures gracefully.
+
+```python
+from pattern_009_error_handling import (
+    ResilientExtractor, RetryConfig, CircuitBreakerConfig,
+    DeadLetterQueue, MetricsCollector
+)
+
+# Configure retry behavior
+retry_config = RetryConfig(
+    max_attempts=3,
+    base_delay_sec=1.0,
+    max_delay_sec=60.0,
+    jitter=True
+)
+
+# Configure circuit breaker
+circuit_config = CircuitBreakerConfig(
+    failure_threshold=5,
+    recovery_timeout_sec=30.0
+)
+
+# Create resilient extractor
+extractor = ResilientExtractor(
+    prompt_description=prompt,
+    examples=examples,
+    retry_config=retry_config,
+    circuit_config=circuit_config,
+    enable_partial=True
+)
+
+# Extract with full error handling
+result = await extractor.extract(text, metadata={"id": "doc_001"})
+
+if result["success"]:
+    print(f"Extracted {len(result['extractions'])} entities")
+else:
+    print(f"Failed: {result['error']['category']}")
+    print(f"Partial results: {len(result.get('partial_extractions', []))}")
+
+# Check health status
+health = extractor.get_health_status()
+print(f"Success rate: {health['metrics']['success_rate_percent']}%")
+print(f"Circuit state: {health['circuit_breaker']['state']}")
+```
+
+**Error categories:**
+
+| Category | Description | Retryable |
+|----------|-------------|-----------|
+| `VALIDATION` | Input/schema errors | No |
+| `API` | Rate limits, auth, quota | Yes |
+| `NETWORK` | Connectivity issues | Yes |
+| `TIMEOUT` | Request timeouts | Yes |
+| `SYSTEM` | Resource exhaustion | No |
+
+**Best practices:**
+- Use exponential backoff with jitter to prevent thundering herd
+- Set circuit breaker threshold based on normal error rates
+- Monitor DLQ growth as an indicator of systemic issues
+- Enable partial extraction for critical workflows
+
+---
+
 ## Architecture Patterns
 
 ### Pipeline Integration
